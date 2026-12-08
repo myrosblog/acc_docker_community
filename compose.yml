@@ -1,0 +1,51 @@
+# Usage: see README.md
+name: acc_docker_community
+
+x-campaign: &campaign
+  # Campaign is only packaged for amd64
+  platform: linux/amd64
+  # Forwards the stop signal, which acc_start.sh ignores as PID 1
+  init: true
+  # logon.jsp is served by the Campaign web module, /r/test only checks the redirection in Apache
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8080/nl/jsp/logon.jsp"]
+    interval: 10s
+    timeout: 5s
+    retries: 6
+    start_period: 180s
+  # Clean database shutdown before the container is stopped
+  pre_stop:
+    - command: ["service", "postgresql", "stop"]
+
+# One profile per service: `up` without a service name does not start them all.
+# Ports are open on this computer only: the passwords are public, and an operator can run system commands.
+services:
+  debian13:
+    <<: *campaign
+    profiles: [debian13]
+    build:
+      context: ACC-Standalone
+      dockerfile: ../debian13/Dockerfile
+      additional_contexts:
+        packages: sources
+    ports:
+      - "127.0.0.1:${PORT:-8081}:8080"
+    volumes:
+      - debian13:/var/lib/postgresql
+
+  debian12:
+    <<: *campaign
+    profiles: [debian12]
+    build:
+      context: ACC-Standalone
+      dockerfile: ../debian12/Dockerfile
+      additional_contexts:
+        packages: sources
+    ports:
+      - "127.0.0.1:${PORT:-8082}:8080"
+    volumes:
+      - debian12:/var/lib/postgresql
+
+volumes:
+  debian13:
+  debian12:
