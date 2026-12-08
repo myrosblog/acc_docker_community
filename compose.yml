@@ -20,6 +20,19 @@ x-campaign: &campaign
 # One profile per service: `up` without a service name does not start them all.
 # Ports are open on this computer only: the passwords are public, and an operator can run system commands.
 services:
+  debian13:
+    <<: *campaign
+    profiles: [debian13]
+    build:
+      context: ACC-Standalone
+      dockerfile: ../debian13/Dockerfile
+      additional_contexts:
+        packages: sources
+    ports:
+      - "127.0.0.1:${PORT:-8081}:8080"
+    volumes:
+      - debian13:/var/lib/postgresql
+
   debian12:
     <<: *campaign
     profiles: [debian12]
@@ -34,4 +47,5 @@ services:
       - debian12:/var/lib/postgresql
 
 volumes:
+  debian13:
   debian12:

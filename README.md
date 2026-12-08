@@ -4,6 +4,7 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 
 | Image      | Package                                | Java | PostgreSQL | Size   |
 | ---------- | -------------------------------------- | ---- | ---------- | ------ |
+| `debian13` | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 681 MB |
 | `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 646 MB |
 | `debian9`  | Deprecated                             | 8    | 9          | -      |
 
@@ -14,7 +15,7 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 1. Build and start the server:
 
    ```sh
-   PORT=8081 docker compose up -d --build --wait debian12
+   PORT=8081 docker compose up -d --build --wait debian13
    ```
 
 1. Connect with the login `admin` and the password `neo`:
@@ -26,13 +27,23 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 The database is created with the image. Delete both the container and the database:
 
 ```sh
-docker compose rm --stop --force debian12
-docker volume rm acc_docker_community_debian12
+docker compose rm --stop --force debian13
+docker volume rm acc_docker_community_debian13
 ```
 
 Then replace the package in `sources/`, and build again.
 
 ## Changelog
+
+### Debian 13
+
+From Debian 12: 96% identical (`diff debian12/Dockerfile debian13/Dockerfile`)
+
+#### Changed
+
+- Debian 12 to 13
+- Java 17 to 21
+- PostgreSQL 15 to 17
 
 ### Debian 12
 
