@@ -15,7 +15,7 @@
 #
 # Pull base image
 # ---------------
-FROM debian:13
+FROM debian:13-slim
 
 # Maintainer
 # ----------
