@@ -37,9 +37,10 @@ jobs:
       - name: Compose file
         run: docker compose --profile "*" config --quiet
 
+      # Errors only: the warnings come from the original Adobe Dockerfile
       - name: Dockerfiles
         if: ${{ !cancelled() }}
-        run: docker compose --profile "*" build --check
+        run: docker compose --profile "*" build --check --build-arg BUILDKIT_DOCKERFILE_CHECK=skip=all
 
       - name: Shell scripts
         if: ${{ !cancelled() }}
