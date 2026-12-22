@@ -44,4 +44,4 @@ jobs:
 
       - name: Shell scripts
         if: ${{ !cancelled() }}
-        run: shellcheck --severity=error ACC-Standalone/*.sh .githooks/commit-msg
+        run: shellcheck --severity=error ACC-Standalone/*.sh almalinux9/*.sh .githooks/commit-msg

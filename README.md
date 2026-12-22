@@ -11,7 +11,7 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 
 These files are an upgrade of the official [adobe/acc_docker](https://github.com/adobe/acc_docker) with the following new features:
 
-- **Recent images**: Debian 12 & 13
+- **Recent images**: Debian 12 & 13, AlmaLinux 9 (compatible with RHEL 9)
 - **SQL access** via the PostgreSQL port
 - **Docker Compose** for customization: ports, names...
 - **Smaller images** with the removal of Vertica, Snowflake, BigQuery and apt packages - and usage of the base `slim` images
@@ -43,6 +43,32 @@ docker volume rm acc_docker_community_debian13
 Then replace the package in `sources/`, and build again.
 
 ## Changelog
+
+### AlmaLinux 9
+
+From Debian 13: same Campaign configuration scripts, with the RHEL equivalents in `almalinux9/`.
+
+#### Changed
+
+- Debian 13 to AlmaLinux 9
+- Java 21 to 17, as required by the package
+- PostgreSQL 17 to 16, with its data in `/var/lib/pgsql`
+- `apache2` to `httpd`, configured by `almalinux9/apache.sh`
+- `apache2ctl` and `/etc/init.d/postgresql` rewritten, as there is no systemd in the image
+- The latest build is installed when `sources/` has several `rh9` packages
+
+#### Added
+
+- EPEL repository, for `xalan-c`
+- `libpq`, not declared by the package but required to connect to PostgreSQL
+
+#### Removed
+
+- `openssh-server` and `wget`
+
+#### Known issue
+
+- Apache crashes if it is started while Campaign is running. Restart the container instead.
 
 ### Debian 13
 
