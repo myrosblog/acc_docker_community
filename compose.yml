@@ -48,6 +48,25 @@ services:
     volumes:
       - debian12:/var/lib/postgresql
 
+  redhat9:
+    <<: *campaign
+    profiles: [redhat9]
+    build:
+      context: ACC-Standalone
+      dockerfile: ../redhat9/Dockerfile
+      additional_contexts:
+        packages: sources
+        scripts: redhat9
+    ports:
+      - "127.0.0.1:${PORT:-8083}:8080"
+      - "127.0.0.1:${PG_PORT:-5435}:5432"
+    # No `service` command on Red Hat
+    pre_stop:
+      - command: ["/etc/init.d/postgresql", "stop"]
+    volumes:
+      - redhat9:/var/lib/pgsql
+
 volumes:
   debian13:
   debian12:
+  redhat9:

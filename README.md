@@ -2,16 +2,16 @@
 
 Develop and test on a local Adobe Campaign instance with Docker images per infrastructure:
 
-| Image        | Package                                | Java | PostgreSQL | Size   |
-| ------------ | -------------------------------------- | ---- | ---------- | ------ |
-| `debian13`   | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 590 MB |
-| `debian12`   | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 570 MB |
-| `almalinux9` | `nlserver6-v7-[BUILD]-x86_64_rh9.rpm`  | 17   | 16         | 332 MB |
-| `debian9`    | Deprecated                             | 8    | 9          | -      |
+| Image      | Package                                | Java | PostgreSQL | Size   |
+| ---------- | -------------------------------------- | ---- | ---------- | ------ |
+| `debian13` | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 590 MB |
+| `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 570 MB |
+| `redhat9`  | `nlserver6-v7-[BUILD]-x86_64_rh9.rpm`  | 17   | 16         | 332 MB |
+| `debian9`  | Deprecated                             | 8    | 9          | -      |
 
 These files are an upgrade of the official [adobe/acc_docker](https://github.com/adobe/acc_docker) with the following new features:
 
-- **Recent images**: Debian 12 & 13
+- **Recent images**: Debian 12 & 13, Red Hat 9 (AlmaLinux 9)
 - **SQL access** via the PostgreSQL port
 - **Docker Compose** for customization: ports, names...
 - **Smaller images** with the removal of Vertica, Snowflake, BigQuery and apt packages - and usage of the base `slim` images
@@ -43,6 +43,32 @@ docker volume rm acc_docker_community_debian13
 Then replace the package in `sources/`, and build again.
 
 ## Changelog
+
+### Red Hat 9
+
+From Debian 13: same Campaign configuration scripts, with the RHEL equivalents in `redhat9/`.
+
+#### Changed
+
+- Debian 13 to AlmaLinux 9 (free equivalent of Red Hat 9)
+- Java 21 to 17, as required by the package
+- PostgreSQL 17 to 16, with its data in `/var/lib/pgsql`
+- `apache2` to `httpd`, configured by `redhat9/apache.sh`
+- `apache2ctl` and `/etc/init.d/postgresql` rewritten, as there is no systemd in the image
+- The latest build is installed when `sources/` has several `rh9` packages
+
+#### Added
+
+- EPEL repository, for `xalan-c`
+- `libpq`, not declared by the package but required to connect to PostgreSQL
+
+#### Removed
+
+- `openssh-server` and `wget`
+
+#### Known issue
+
+- Apache crashes if it is started while Campaign is running. Restart the container instead.
 
 ### Debian 13
 
