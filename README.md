@@ -4,8 +4,8 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 
 | Image      | Package                                | Java | PostgreSQL | Size   |
 | ---------- | -------------------------------------- | ---- | ---------- | ------ |
-| `debian13` | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 681 MB |
-| `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 646 MB |
+| `debian13` | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 631 MB |
+| `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 602 MB |
 | `debian9`  | Deprecated                             | 8    | 9          | -      |
 
 These files are an upgrade of the official [adobe/acc_docker](https://github.com/adobe/acc_docker) with the following new features:
@@ -13,7 +13,7 @@ These files are an upgrade of the official [adobe/acc_docker](https://github.com
 - **Recent images**: Debian 12 & 13
 - **SQL access** via the PostgreSQL port
 - **Docker Compose** for customization: ports, names...
-- **Smaller images** with the removal of Vertica, Snowflake and BigQuery
+- **Smaller images** with the removal of Vertica, Snowflake and BigQuery - and the base `slim` images
 - **& more!** Persistent database in a volume, Health check with `--wait`, Clean PostgreSQL shutdown, UTF-8 database
 
 ## Installation
@@ -63,7 +63,7 @@ From Debian 9: 88% identical (`diff ACC-Standalone/Dockerfile debian12/Dockerfil
 
 #### Changed
 
-- Debian 9 to 12
+- Debian 9 to 12, on the `slim` base image
 - Java 8 to 17
 - PostgreSQL 9.6 to 15
 - Campaign package copied from `sources/`, and installed with `apt-get` to include its dependencies
