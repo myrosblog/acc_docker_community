@@ -61,7 +61,8 @@ RUN chmod a+x /*.sh &&\
 # PostgreSQL configuration
 # ------------------------
 RUN sed -i -e "s/^[# ]*\\(listen_addresses[ ]*=[ ]*'\\)[^']*\\('.*\\)$/\\1*\\2/" /etc/postgresql/17/main/postgresql.conf &&\
-	sed -i 's/peer/trust/g' /etc/postgresql/17/main/pg_hba.conf
+	sed -i 's/peer/trust/g' /etc/postgresql/17/main/pg_hba.conf &&\
+	echo "host neolane_db neolane_user all scram-sha-256" >> /etc/postgresql/17/main/pg_hba.conf
 
 RUN service postgresql start &&\
 	su postgres -c "createuser -d -r -s root" &&\
