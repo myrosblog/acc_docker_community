@@ -2,18 +2,19 @@
 
 Develop and test on a local Adobe Campaign instance with Docker images per infrastructure:
 
-| Image      | Package                                | Java | PostgreSQL | Size   |
-| ---------- | -------------------------------------- | ---- | ---------- | ------ |
-| `debian13` | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 631 MB |
-| `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 602 MB |
-| `debian9`  | Deprecated                             | 8    | 9          | -      |
+| Image        | Package                                | Java | PostgreSQL | Size   |
+| ------------ | -------------------------------------- | ---- | ---------- | ------ |
+| `debian13`   | `nlserver6-v7-[BUILD]-amd64_deb13.deb` | 21   | 17         | 590 MB |
+| `debian12`   | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 570 MB |
+| `almalinux9` | `nlserver6-v7-[BUILD]-x86_64_rh9.rpm`  | 17   | 16         | 332 MB |
+| `debian9`    | Deprecated                             | 8    | 9          | -      |
 
 These files are an upgrade of the official [adobe/acc_docker](https://github.com/adobe/acc_docker) with the following new features:
 
 - **Recent images**: Debian 12 & 13
 - **SQL access** via the PostgreSQL port
 - **Docker Compose** for customization: ports, names...
-- **Smaller images** with the removal of Vertica, Snowflake and BigQuery - and the base `slim` images
+- **Smaller images** with the removal of Vertica, Snowflake, BigQuery and apt packages - and usage of the base `slim` images
 - **& more!** Persistent database in a volume, Health check with `--wait`, Clean PostgreSQL shutdown, UTF-8 database
 
 ## Installation
@@ -68,11 +69,10 @@ From Debian 9: 88% identical (`diff ACC-Standalone/Dockerfile debian12/Dockerfil
 - PostgreSQL 9.6 to 15
 - Campaign package copied from `sources/`, and installed with `apt-get` to include its dependencies
 - Database created in UTF8, was SQL_ASCII
-- `mlocate` to `plocate`
 
 #### Removed
 
-- `phantomjs`
+- `phantomjs`, `elinks`, `telnet`, `plocate`, `vim`, `systemd-container` and `apt-utils`
 - Snowflake and BigQuery drivers, and client console: commented out, to keep the image small
 - Vertica db client
 - Adobe layer: maintainer, contribution guidelines, templates and Jekyll config

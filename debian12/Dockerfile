@@ -42,7 +42,7 @@ ENV CAMPAIGN_INTERNAL_PASSWORD_VAR neo
 # ----------------------
 RUN apt-get update \
  	&& apt-get upgrade -y  \
-	&& apt-get install -y apt-utils systemd-container unixodbc plocate curl vim wget apache2 telnet elinks openssh-server bc libc-ares2 postgresql-client postgresql locales openssl \
+	&& apt-get install -y unixodbc curl wget apache2 openssh-server bc libc-ares2 postgresql-client postgresql locales openssl \
     && apt-get clean all \
 	&& rm -rf /var/lib/apt/lists/* 
 
@@ -74,7 +74,8 @@ RUN service postgresql start &&\
 
 # Campaign installation & configuration
 # -------------------------------------
-RUN apt-get update && apt-get install -y --no-install-recommends /sources/$BUILD
+RUN apt-get update && apt-get install -y --no-install-recommends /sources/$BUILD &&\
+	apt-get clean && rm -rf /var/lib/apt/lists/*
 RUN /acc_install.sh 
 
 RUN service postgresql start &&\
