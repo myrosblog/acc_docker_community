@@ -8,6 +8,14 @@ Develop and test on a local Adobe Campaign instance with Docker images per infra
 | `debian12` | `nlserver6-v7-[BUILD]-amd64_deb12.deb` | 17   | 15         | 646 MB |
 | `debian9`  | Deprecated                             | 8    | 9          | -      |
 
+These files are an upgrade of the official [adobe/acc_docker](https://github.com/adobe/acc_docker) with the following new features:
+
+- **Recent images**: Debian 12 & 13
+- **SQL access** via the PostgreSQL port
+- **Docker Compose** for customization: ports, names...
+- **Smaller images** with the removal of Vertica, Snowflake and BigQuery
+- **& more!** Persistent database in a volume, Health check with `--wait`, Clean PostgreSQL shutdown, UTF-8 database
+
 ## Installation
 
 1. Clone this repository.
@@ -79,8 +87,8 @@ npm install
 
 ## License
 
-[Apache 2.0](LICENSE), as the original project.
-
 This is a community fork of [adobe/acc_docker](https://github.com/adobe/acc_docker). It is not affiliated with Adobe.
 
-Campaign packages are proprietary. Never commit them, and never push an image that contains one.
+[Apache 2.0](LICENSE), as the original project.
+
+Adobe Campaign binaries, source code and packages are proprietary.
