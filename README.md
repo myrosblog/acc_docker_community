@@ -69,6 +69,14 @@ From Debian 9: 88% identical (`diff ACC-Standalone/Dockerfile debian12/Dockerfil
 - Vertica db client
 - Adobe layer: maintainer, contribution guidelines, templates and Jekyll config
 
+## Contributing
+
+Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org). Enable the hook that checks them:
+
+```sh
+npm install
+```
+
 ## License
 
 [Apache 2.0](LICENSE), as the original project.

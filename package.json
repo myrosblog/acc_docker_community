@@ -1,0 +1,24 @@
+{
+  "name": "acc_docker_community",
+  "private": true,
+  "description": "Docker images for Adobe Campaign, community edition",
+  "scripts": {
+    "commitlint": "commitlint",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myrosblog/acc_docker_community.git"
+  },
+  "author": "Myros",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}
