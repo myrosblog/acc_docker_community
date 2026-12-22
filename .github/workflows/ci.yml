@@ -25,3 +25,22 @@ jobs:
       - run: npm ci
 
       - run: npm run commitlint -- --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+  # Lint images with static checks (no build as AC packages are proprietary)
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compose file
+        run: docker compose --profile "*" config --quiet
+
+      - name: Dockerfiles
+        if: ${{ !cancelled() }}
+        run: docker compose --profile "*" build --check
+
+      - name: Shell scripts
+        if: ${{ !cancelled() }}
+        run: shellcheck --severity=error ACC-Standalone/*.sh .githooks/commit-msg
